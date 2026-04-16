@@ -4,7 +4,7 @@ import { Loader2, ExternalLink } from 'lucide-react';
 
 const FALLBACK = `@techwithjay (Tech · YouTube) is quoted at $12,000 for a 60s integration — 18% above the $10,200 niche benchmark. Based on historical patterns, target $10,500–$11,000 to stay within range.`;
 
-const SYSTEM = `You are an AI pricing analyst inside CreatorIQ, an influencer marketing platform. Write a 2-sentence pricing alert for the team dashboard. Be specific about creator names, percentages, and negotiation targets. No markdown, no bullet points, plain prose only.`;
+const SYSTEM = `You are an AI pricing analyst inside X Team, an influencer marketing platform. Write a 2-sentence pricing alert for the team dashboard. Be specific about creator names, percentages, and negotiation targets. No markdown, no bullet points, plain prose only.`;
 
 const USER = `Campaign alert: @techwithjay is quoting $12,000 for a YouTube 60s integration in the Tech niche. The benchmark for this format and niche is $10,200, making this 18% above average. The team has historically negotiated this creator down by 12–15%. Write the alert with a recommended negotiation target range.`;
 

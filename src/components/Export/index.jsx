@@ -50,7 +50,7 @@ export default function Export() {
 
   function download() {
     const today = new Date().toISOString().slice(0, 10);
-    alert(`Download ready: creatoriq_export_${today}.${format}`);
+    alert(`Download ready: x-team_export_${today}.${format}`);
   }
 
   if (!apiKey) {

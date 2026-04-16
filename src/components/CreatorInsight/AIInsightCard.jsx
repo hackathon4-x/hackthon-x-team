@@ -4,7 +4,7 @@ import { Loader2 } from 'lucide-react';
 
 const PLATFORM_CONFIG = {
   YouTube: {
-    system: `You are an AI analyst inside CreatorIQ. Analyse a creator's pricing pattern and provide a 3-sentence insight. Cover: pricing trend, negotiation behaviour, and a recommended strategy. No markdown, no bullet points, plain prose.`,
+    system: `You are an AI analyst inside X Team. Analyse a creator's pricing pattern and provide a 3-sentence insight. Cover: pricing trend, negotiation behaviour, and a recommended strategy. No markdown, no bullet points, plain prose.`,
     user: `Creator: @techwithjay. Platform: YouTube. Niche: Tech. Tier: Macro (850K subs). Across 7 campaigns, quoted prices range $11,500–$13,000 (avg $11,857), final prices range $9,500–$10,500 (avg $9,971). Average saving: 15.4%. Latest quoted: $12,200, latest final: $10,100. Write a pricing pattern insight and negotiation recommendation.`,
     fallback: `@techwithjay consistently quotes 15–19% above their achievable price across all YouTube campaigns. The pattern shows minimal variation — this creator expects negotiation and prices accordingly. Recommend opening counter-offers at $9,500–$10,000 to settle in the $10,000–$10,500 range.`,
     chips: ['Full negotiation script ↗', 'Compare with similar creators ↗'],
@@ -22,7 +22,7 @@ const PLATFORM_CONFIG = {
     chips: ['TikTok performance report ↗', 'Reallocate budget ↗'],
   },
   All: {
-    system: `You are an AI strategist inside CreatorIQ. Write a 2-sentence cross-platform budget allocation recommendation for an influencer. No markdown, plain prose.`,
+    system: `You are an AI strategist inside X Team. Write a 2-sentence cross-platform budget allocation recommendation for an influencer. No markdown, plain prose.`,
     user: `Creator: @techwithjay. YouTube: CPM $24.50, ROI 2.8x, avg 400K views. Instagram: CPM $13.20, ROI 1.9x, avg 120K views. TikTok: CPM $12.80, ROI 1.4x, avg 85K views. The team has $30,000 to allocate across platforms. Recommend how to split it.`,
     fallback: `YouTube delivers the strongest ROI at 2.8x and should anchor any budget at 60% or more. A secondary Instagram allocation adds engagement depth; TikTok is only worth testing if reach volume is a primary KPI.`,
     chips: ['Budget planner ↗', 'ROI deep dive ↗'],

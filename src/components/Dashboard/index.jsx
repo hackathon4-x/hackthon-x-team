@@ -235,7 +235,7 @@ export default function Dashboard() {
           body: JSON.stringify({
             model: 'claude-sonnet-4-20250514',
             max_tokens: 1000,
-            system: 'You are an AI pricing analyst inside CreatorIQ. Write a 2-sentence dashboard alert. Specific, direct, no markdown.',
+            system: 'You are an AI pricing analyst inside X Team. Write a 2-sentence dashboard alert. Specific, direct, no markdown.',
             messages: [{ role: 'user', content: '@techwithjay quoted $12,000 for a YouTube 60s integration in Tech niche — 18% above $10,200 benchmark. They historically negotiate down 12-15%. Write the alert with target range.' }],
           }),
         });

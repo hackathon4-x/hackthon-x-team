@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" fill="none">
+  <g fill="#1E1B4D">
+    <rect x="30" y="37" width="36" height="146" rx="18"/>
+    <circle cx="103" cy="55" r="18"/>
+    <circle cx="103" cy="165" r="18"/>
+    <circle cx="158" cy="55" r="18"/>
+    <circle cx="158" cy="165" r="18"/>
+  </g>
+  <g fill="#F26A1F">
+    <circle cx="103" cy="110" r="18"/>
+    <circle cx="158" cy="110" r="18"/>
+  </g>
+  <text x="215" y="148" font-family="Inter, -apple-system, system-ui, 'Segoe UI', sans-serif" font-size="112" fill="#1E1B4D" letter-spacing="-2">
+    <tspan font-weight="500">Creator</tspan><tspan font-weight="800">DB</tspan>
+  </text>
+</svg>

@@ -1,4 +1,5 @@
 import { LayoutDashboard, TrendingUp, UserRound, CheckSquare, Download, Users, KeyRound } from 'lucide-react';
+import creatorDbLogo from '../assets/creatordb-logo.svg';
 
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -21,12 +22,12 @@ export default function Sidebar({ activePage, onNavigate, onComingSoon }) {
       <div className="px-5 pt-6 pb-5 border-b border-white/10">
         <div className="flex items-center gap-2.5">
           <div
-            className="flex items-center justify-center rounded-lg text-white font-bold text-sm"
+            className="flex items-center justify-center rounded-lg text-white font-bold text-base"
             style={{ width: 32, height: 32, backgroundColor: '#2D4EFF', fontFamily: 'DM Mono, monospace' }}
           >
-            IQ
+            X
           </div>
-          <span className="text-white font-semibold text-base tracking-tight">CreatorIQ</span>
+          <span className="text-white font-semibold text-base tracking-tight">X Team</span>
         </div>
       </div>
 
@@ -53,8 +54,19 @@ export default function Sidebar({ activePage, onNavigate, onComingSoon }) {
       </nav>
 
       {/* Footer */}
-      <div className="px-4 py-4 border-t border-white/10">
-        <div className="flex items-center gap-2.5">
+      <div className="px-4 py-4 border-t border-white/10 space-y-3">
+        <div>
+          <p className="text-white/40 text-[10px] font-semibold uppercase tracking-[0.12em] mb-1.5">Powered by:</p>
+          <a
+            href="https://creatordb.app"
+            target="_blank"
+            rel="noreferrer"
+            className="block bg-white rounded-md px-2.5 py-1.5 hover:bg-white/95 transition-colors"
+          >
+            <img src={creatorDbLogo} alt="CreatorDB" className="h-5 w-auto" />
+          </a>
+        </div>
+        <div className="flex items-center gap-2.5 pt-3 border-t border-white/10">
           <div
             className="flex items-center justify-center rounded-full text-xs font-semibold text-white/80"
             style={{ width: 28, height: 28, backgroundColor: '#2D4EFF33' }}
