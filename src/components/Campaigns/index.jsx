@@ -1,5 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Search, ArrowLeft } from 'lucide-react';
+import ApiKeyGate from '../ApiKeyGate';
+import { getApiKey, subscribeApiKey } from '../../utils/apiKey';
 
 const CAMPAIGNS = [
   { id: 0, name: "TechWithJay Apr '26", creator: '@techwithjay', plat: 'YouTube', fmt: '60s integration', month: 'Apr 2026', q: 12000, f: null, cpm: null, roi: null, status: 'review', pay: 'overdue', views: null, eng: null },
@@ -53,6 +55,9 @@ export default function Campaigns() {
   const [platform, setPlatform] = useState('');
   const [sort, setSort] = useState('newest');
   const [openId, setOpenId] = useState(null);
+  const [apiKey, setApiKey] = useState(() => getApiKey());
+
+  useEffect(() => subscribeApiKey((v) => setApiKey(v)), []);
 
   const rows = useMemo(() => {
     let d = CAMPAIGNS.filter((c) => {
@@ -70,6 +75,18 @@ export default function Campaigns() {
   }, [tab, query, platform, sort]);
 
   const detail = openId == null ? null : CAMPAIGNS.find((c) => c.id === openId);
+
+  if (!apiKey) {
+    return (
+      <div>
+        <div className="mb-4">
+          <p className="text-xs text-gray-400 mb-1">Campaigns</p>
+          <h2 className="text-xl font-bold text-gray-900">All campaigns</h2>
+        </div>
+        <ApiKeyGate page="Campaigns" />
+      </div>
+    );
+  }
 
   return (
     <div>

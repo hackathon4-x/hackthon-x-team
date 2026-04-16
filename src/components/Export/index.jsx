@@ -1,5 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Download } from 'lucide-react';
+import ApiKeyGate from '../ApiKeyGate';
+import { getApiKey, subscribeApiKey } from '../../utils/apiKey';
 
 const DATA = [
   { creator: '@techwithjay', plat: 'YouTube', niche: 'Tech', country: 'US', campaign: "TechWithJay Apr '26", month: 'Apr 2026', q: '$12,000', f: '—', sv: '—', cpm: '—', views: '—', roi: '—', eng: '—' },
@@ -31,6 +33,9 @@ export default function Export() {
   const [creator, setCreator] = useState('all');
   const [format, setFormat] = useState('csv');
   const [selected, setSelected] = useState(() => new Set(DEFAULT_ON));
+  const [apiKey, setApiKey] = useState(() => getApiKey());
+
+  useEffect(() => subscribeApiKey((v) => setApiKey(v)), []);
 
   const rows = useMemo(() => creator === 'all' ? DATA : DATA.filter((r) => r.creator.replace('@', '') === creator), [creator]);
   const cols = COLUMN_GROUPS.flatMap((g) => g.cols).filter(([k]) => selected.has(k));
@@ -46,6 +51,18 @@ export default function Export() {
   function download() {
     const today = new Date().toISOString().slice(0, 10);
     alert(`Download ready: creatoriq_export_${today}.${format}`);
+  }
+
+  if (!apiKey) {
+    return (
+      <div>
+        <div className="mb-4">
+          <p className="text-xs text-gray-400 mb-1">Tools</p>
+          <h2 className="text-xl font-bold text-gray-900">Export</h2>
+        </div>
+        <ApiKeyGate page="Export" />
+      </div>
+    );
   }
 
   return (

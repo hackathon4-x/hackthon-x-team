@@ -73,7 +73,7 @@ export default function ApiSettings() {
     }
     setTestState({ status: 'loading', message: '' });
     try {
-      const data = await apiGet(savedKey, '/api/v3/usage');
+      const data = await apiGet(savedKey, '/usage');
       const payload = data?.data || data || {};
       setUsage({
         remaining: payload.creditsRemaining ?? payload.remaining ?? '—',
@@ -195,7 +195,7 @@ export default function ApiSettings() {
             </div>
             <div>
               <p className="text-sm font-semibold text-gray-800">Verify your API key</p>
-              <p className="text-xs text-gray-500 mt-0.5">Checks account usage via <span className="font-mono text-[11px] bg-gray-100 px-1 py-0.5 rounded">GET /api/v3/usage</span> — uses 1 API credit.</p>
+              <p className="text-xs text-gray-500 mt-0.5">Checks account usage via <span className="font-mono text-[11px] bg-gray-100 px-1 py-0.5 rounded">GET /usage</span> — uses 1 API credit.</p>
             </div>
           </div>
 

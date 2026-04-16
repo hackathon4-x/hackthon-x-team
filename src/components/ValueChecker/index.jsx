@@ -1,4 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import ApiKeyGate from '../ApiKeyGate';
+import { getApiKey, subscribeApiKey } from '../../utils/apiKey';
 
 const CREATORS = {
   tj: { label: '@techwithjay — YouTube · Tech · Macro', name: '@techwithjay', views: 485000, eng: 3.9, bench: 10200, tier: 'Macro' },
@@ -14,6 +16,21 @@ const FORMAT = { '1.0': '60s integration', '1.8': 'Dedicated video', '0.6': 'Sto
 
 export default function ValueChecker() {
   const [tab, setTab] = useState('creator');
+  const [apiKey, setApiKey] = useState(() => getApiKey());
+
+  useEffect(() => subscribeApiKey((v) => setApiKey(v)), []);
+
+  if (!apiKey) {
+    return (
+      <div>
+        <div className="mb-4">
+          <p className="text-xs text-gray-400 mb-1">Tools</p>
+          <h2 className="text-xl font-bold text-gray-900">Value checker</h2>
+        </div>
+        <ApiKeyGate page="Value checker" />
+      </div>
+    );
+  }
 
   return (
     <div>
