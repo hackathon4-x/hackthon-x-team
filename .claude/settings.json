@@ -10,7 +10,10 @@
       "Bash(curl -s http://localhost:5173/src/main.jsx -o /dev/null -w \"main.jsx HTTP %{http_code}\\\\n\")",
       "Bash(curl -s http://localhost:5173/src/App.jsx -o /dev/null -w \"App.jsx HTTP %{http_code}\\\\n\")",
       "Bash(open http://localhost:5173/)",
-      "Bash(git -C /Users/erikliu/Workspace/Coding/e-ly-l/hackthon-x-team remote -v)"
+      "Bash(git -C /Users/erikliu/Workspace/Coding/e-ly-l/hackthon-x-team remote -v)",
+      "Bash(npx vite *)",
+      "Bash(curl -sf http://localhost:5173)",
+      "Bash(curl -s http://localhost:5173)"
     ]
   }
 }

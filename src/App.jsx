@@ -3,16 +3,22 @@ import Sidebar from './components/Sidebar';
 import TopNav from './components/TopNav';
 import Dashboard from './components/Dashboard';
 import CreatorInsight from './components/CreatorInsight';
+import ApiSettings from './components/ApiSettings';
+import Campaigns from './components/Campaigns';
+import ValueChecker from './components/ValueChecker';
+import Export from './components/Export';
 import { seedData } from './utils/storage';
 
 const PAGE_TITLES = {
   dashboard: 'Dashboard',
   'creator-insight': 'Creator insight',
   campaigns: 'Campaigns',
-  'price-entry': 'Price entry',
   'value-checker': 'Value checker',
   export: 'Export',
+  'api-settings': 'API settings',
 };
+
+const BUILT_SUBPAGES = new Set(['dashboard', 'creator-insight', 'api-settings', 'campaigns', 'value-checker', 'export']);
 
 function ComingSoonToast({ message, onDismiss }) {
   useEffect(() => {
@@ -45,16 +51,6 @@ export default function App() {
     setToast(`${label} module is coming in v2`);
   }
 
-  // Dashboard renders its own full self-contained layout (sidebar + main)
-  if (activePage === 'dashboard') {
-    return (
-      <>
-        <Dashboard onCreatorClick={() => handleNavigate('creator-insight')} />
-        {toast && <ComingSoonToast message={toast} onDismiss={() => setToast(null)} />}
-      </>
-    );
-  }
-
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#F4F3EF' }}>
       <Sidebar
@@ -69,8 +65,13 @@ export default function App() {
 
       <main style={{ marginLeft: 220, paddingTop: 60 }}>
         <div className="px-8 py-6 max-w-[1400px] mx-auto">
+          {activePage === 'dashboard' && <Dashboard onCreatorClick={() => handleNavigate('creator-insight')} />}
           {activePage === 'creator-insight' && <CreatorInsight />}
-          {!['creator-insight'].includes(activePage) && (
+          {activePage === 'api-settings' && <ApiSettings />}
+          {activePage === 'campaigns' && <Campaigns />}
+          {activePage === 'value-checker' && <ValueChecker />}
+          {activePage === 'export' && <Export />}
+          {!BUILT_SUBPAGES.has(activePage) && (
             <div className="bg-white rounded-xl p-12 shadow-sm border border-black/4 text-center">
               <p className="text-2xl font-semibold text-gray-300 mb-2">Coming soon</p>
               <p className="text-sm text-gray-400">The {PAGE_TITLES[activePage]} module ships in v2.</p>

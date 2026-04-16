@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Chart from 'chart.js/auto';
-
-const BASE = 'https://apiv3.creatordb.app';
+import { BASE_URL as BASE, getApiKey, setApiKey as persistApiKey, subscribeApiKey } from '../../utils/apiKey';
 const SEARCH_EP = { youtube: '/youtube/search', instagram: '/instagram/search', tiktok: '/tiktok/search' };
 const PROFILE_EP = { youtube: '/youtube/profile', instagram: '/instagram/profile', tiktok: '/tiktok/profile' };
 const SUB_FIELD = { youtube: 'totalSubscribers', instagram: 'totalFollowers', tiktok: 'totalFollowers' };
@@ -22,25 +21,8 @@ const CSS = `
   --tt:#5046D4;--tt-bg:#F0EFFF;
   --r-sm:6px;--r-md:10px;--r-lg:14px;
 }
-.ciq-wrap *{box-sizing:border-box;margin:0;padding:0}
-.ciq-wrap{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text-primary);min-height:100vh}
-.ciq-wrap .app{display:flex;min-height:100vh}
-
-/* Sidebar */
-.ciq-wrap .sidebar{width:220px;background:var(--surface);border-right:1px solid var(--border);padding:24px 16px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto}
-.ciq-wrap .logo{display:flex;align-items:center;gap:8px;padding:0 8px;margin-bottom:32px}
-.ciq-wrap .logo-mark{width:28px;height:28px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#fff}
-.ciq-wrap .logo-text{font-size:15px;font-weight:600;letter-spacing:-0.3px}
-.ciq-wrap .nav-label{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);padding:0 8px;margin-bottom:6px;margin-top:20px}
-.ciq-wrap .nav-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--r-sm);font-size:13px;color:var(--text-secondary);cursor:pointer;transition:all .12s;margin-bottom:2px}
-.ciq-wrap .nav-item:hover{background:var(--surface-2);color:var(--text-primary)}
-.ciq-wrap .nav-item.active{background:var(--accent-bg);color:var(--accent-text);font-weight:500}
-.ciq-wrap .nav-icon{font-size:14px;width:18px;text-align:center}
-
-/* Main */
-.ciq-wrap .main{flex:1;padding:32px;overflow-x:hidden;min-width:0}
-.ciq-wrap .page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
-.ciq-wrap .page-title{font-size:22px;font-weight:600;letter-spacing:-0.5px}
+.ciq-wrap{font-family:'DM Sans',sans-serif;color:var(--text-primary)}
+.ciq-wrap *{box-sizing:border-box}
 .ciq-wrap .page-meta{font-size:13px;color:var(--text-muted);margin-top:2px}
 
 /* API Banner */
@@ -186,8 +168,8 @@ function fmtNum(n) {
 const AI_FALLBACK = '@techwithjay (Tech · YouTube) is quoted at $12,000 for a 60s integration — 18% above the $10,200 niche benchmark. Based on historical patterns, target $10,500–$11,000 to align with comparable Tech creators.';
 
 export default function Dashboard() {
-  const [apiKey, setApiKey] = useState('');
-  const [connected, setConnected] = useState(false);
+  const [apiKey, setApiKey] = useState(() => getApiKey());
+  const [connected, setConnected] = useState(() => !!getApiKey());
   const [activeTab, setActiveTab] = useState('youtube');
   const [queryName, setQueryName] = useState('');
   const [minSubs, setMinSubs] = useState('');
@@ -277,18 +259,34 @@ export default function Dashboard() {
   function connectApi() {
     const k = apiKey.trim();
     if (!k) { alert('Please paste your CreatorDB API key.'); return; }
+    persistApiKey(k);
     setConnected(true);
     setResultsMeta('Ready — 30M+ creators across YouTube, Instagram & TikTok');
     setTimeout(() => doSearch(k, activeTab), 0);
   }
 
   function disconnectApi() {
+    persistApiKey('');
     setApiKey('');
     setConnected(false);
     setResultsState({ kind: 'empty-initial' });
     setResultsMeta('Connect your API key to search 30M+ creators');
     setApiCall(null);
   }
+
+  useEffect(() => {
+    return subscribeApiKey((v) => {
+      setApiKey(v);
+      setConnected(!!v);
+      if (!v) {
+        setResultsState({ kind: 'empty-initial' });
+        setResultsMeta('Connect your API key to search 30M+ creators');
+        setApiCall(null);
+      } else {
+        setResultsMeta('Ready — 30M+ creators across YouTube, Instagram & TikTok');
+      }
+    });
+  }, []);
 
   function handleSetTab(p) {
     setActiveTab(p);
@@ -368,33 +366,16 @@ export default function Dashboard() {
   return (
     <div className="ciq-wrap">
       <style>{CSS}</style>
-      <div className="app">
 
-        <nav className="sidebar">
-          <div className="logo"><div className="logo-mark">CQ</div><div className="logo-text">CreatorIQ</div></div>
-          <div className="nav-item active"><span className="nav-icon">◉</span>Dashboard</div>
-          <div className="nav-item"><span className="nav-icon">◎</span>Creator search</div>
-          <div className="nav-item"><span className="nav-icon">▦</span>Campaigns</div>
-          <div className="nav-label">Tools</div>
-          <div className="nav-item"><span className="nav-icon">＋</span>New campaign</div>
-          <div className="nav-item"><span className="nav-icon">↓</span>Export</div>
-          <div className="nav-label">Platforms</div>
-          <div className="nav-item" onClick={() => handleSetTab('youtube')}><span className="nav-icon">▶</span>YouTube</div>
-          <div className="nav-item" onClick={() => handleSetTab('instagram')}><span className="nav-icon">◈</span>Instagram</div>
-          <div className="nav-item" onClick={() => handleSetTab('tiktok')}><span className="nav-icon">◆</span>TikTok</div>
-        </nav>
+      <div className="flex items-center justify-between mb-5">
+        <div>
+          <p className="text-xs text-gray-400 mb-1">Dashboard</p>
+          <p className="page-meta">April 2026 · CreatorDB API v3</p>
+        </div>
+        <button className="btn btn-primary">＋ New campaign</button>
+      </div>
 
-        <main className="main">
-
-          <div className="page-header">
-            <div>
-              <div className="page-title">Dashboard</div>
-              <div className="page-meta">April 2026 · CreatorDB API v3</div>
-            </div>
-            <button className="btn btn-primary">＋ New campaign</button>
-          </div>
-
-          {/* API Key banner */}
+      {/* API Key banner */}
           {!connected ? (
             <div className="api-banner warn">
               <div style={{ fontSize: 18, flexShrink: 0 }}>🔑</div>
@@ -611,9 +592,6 @@ export default function Dashboard() {
               </table>
             </div>
           </div>
-
-        </main>
-      </div>
 
       {/* Creator modal */}
       <div className={`modal-overlay${modal ? ' open' : ''}`} onClick={(e) => { if (e.target === e.currentTarget) setModal(null); }}>

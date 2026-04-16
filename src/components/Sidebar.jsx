@@ -1,12 +1,15 @@
-import { LayoutDashboard, TrendingUp, DollarSign, CheckSquare, Download, Users } from 'lucide-react';
+import { LayoutDashboard, TrendingUp, UserRound, CheckSquare, Download, Users, KeyRound } from 'lucide-react';
 
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { id: 'campaigns', label: 'Campaigns', icon: TrendingUp },
-  { id: 'price-entry', label: 'Price entry', icon: DollarSign },
+  { id: 'creator-insight', label: 'Creator insight', icon: UserRound },
   { id: 'value-checker', label: 'Value checker', icon: CheckSquare },
   { id: 'export', label: 'Export', icon: Download },
+  { id: 'api-settings', label: 'API settings', icon: KeyRound },
 ];
+
+const BUILT_PAGES = new Set(['dashboard', 'campaigns', 'creator-insight', 'value-checker', 'export', 'api-settings']);
 
 export default function Sidebar({ activePage, onNavigate, onComingSoon }) {
   return (
@@ -30,8 +33,8 @@ export default function Sidebar({ activePage, onNavigate, onComingSoon }) {
       {/* Nav */}
       <nav className="flex-1 px-3 pt-4 space-y-0.5">
         {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
-          const isActive = activePage === id || (activePage === 'creator-insight' && id === 'dashboard');
-          const isBuilt = id === 'dashboard';
+          const isActive = activePage === id;
+          const isBuilt = BUILT_PAGES.has(id);
           return (
             <button
               key={id}
