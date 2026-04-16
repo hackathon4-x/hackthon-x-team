@@ -1,7 +1,25 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Download } from 'lucide-react';
+import * as XLSX from 'xlsx';
 import ApiKeyGate from '../ApiKeyGate';
 import { getApiKey, subscribeApiKey } from '../../utils/apiKey';
+
+function csvEscape(v) {
+  const s = v == null ? '' : String(v);
+  if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 
 const DATA = [
   { creator: '@techwithjay', plat: 'YouTube', niche: 'Tech', country: 'US', campaign: "TechWithJay Apr '26", month: 'Apr 2026', q: '$12,000', f: '—', sv: '—', cpm: '—', views: '—', roi: '—', eng: '—' },
@@ -49,8 +67,30 @@ export default function Export() {
   }
 
   function download() {
+    if (cols.length === 0 || rows.length === 0) {
+      alert('Select at least one column and one row to export.');
+      return;
+    }
     const today = new Date().toISOString().slice(0, 10);
-    alert(`Download ready: x-team_export_${today}.${format}`);
+    const filename = `x-team_export_${today}.${format}`;
+    const headerLabels = cols.map(([, label]) => label);
+    const dataRows = rows.map((r) => cols.map(([k]) => r[k] ?? ''));
+
+    if (format === 'csv') {
+      const lines = [headerLabels, ...dataRows].map((row) => row.map(csvEscape).join(','));
+      const csv = '\ufeff' + lines.join('\r\n');
+      downloadBlob(new Blob([csv], { type: 'text/csv;charset=utf-8' }), filename);
+      return;
+    }
+
+    const ws = XLSX.utils.aoa_to_sheet([headerLabels, ...dataRows]);
+    ws['!cols'] = headerLabels.map((label, i) => {
+      const maxLen = Math.max(label.length, ...dataRows.map((r) => String(r[i] ?? '').length));
+      return { wch: Math.min(Math.max(maxLen + 2, 10), 40) };
+    });
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Export');
+    XLSX.writeFile(wb, filename);
   }
 
   if (!apiKey) {
